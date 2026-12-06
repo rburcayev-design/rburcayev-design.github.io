@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-labelledby="title description">
+  <title id="title">Portrait illustration placeholder</title>
+  <desc id="description">A minimal illustrated figure against a warm city skyline.</desc>
+  <rect width="480" height="600" fill="#d9ddd5"/>
+  <circle cx="378" cy="112" r="48" fill="#e6a46f"/>
+  <path d="M0 369h480v231H0z" fill="#c6cec5"/>
+  <path d="M22 289h66v80H22zm83-83h54v163h-54zm72 51h78v112h-78zm96-105h55v217h-55zm74 73h49v144h-49zm64-45h45v189h-45z" fill="#78877e"/>
+  <path d="M0 392h480" stroke="#f5f4f0" stroke-width="8" stroke-dasharray="18 18"/>
+  <path d="M104 600c9-105 55-160 136-160s127 55 136 160" fill="#bb4f32"/>
+  <path d="M170 278c0-66 26-108 70-108s70 42 70 108v42c0 52-31 86-70 86s-70-34-70-86z" fill="#c8865d"/>
+  <path d="M161 262c-3-69 27-118 82-118 47 0 75 38 75 96-20-4-41-17-55-39-21 27-58 45-102 48z" fill="#303b36"/>
+  <path d="M204 292h2m69 0h2" stroke="#303b36" stroke-linecap="round" stroke-width="8"/>
+  <path d="M220 340c12 10 28 10 40 0" fill="none" stroke="#783e35" stroke-linecap="round" stroke-width="5"/>
+</svg>
