@@ -34,12 +34,19 @@ if (projectList) {
   closeButton.textContent = "×";
 
   const dialogImage = document.createElement("img");
-  dialogImage.alt = "";
+  dialogImage.alt = "Enlarged project image";
+  dialogImage.hidden = true;
 
   const dialogCaption = document.createElement("p");
   dialogCaption.className = "dialog-caption";
 
   closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) {
       dialog.close();
@@ -76,6 +83,7 @@ if (projectList) {
     imageButton.addEventListener("click", () => {
       dialogImage.src = project.image;
       dialogImage.alt = project.alt;
+      dialogImage.hidden = false;
       dialogCaption.textContent = project.title;
       dialog.showModal();
       closeButton.focus();

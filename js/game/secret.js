@@ -31,6 +31,7 @@
     const photo = photos[activeIndex];
     image.src = photo.src;
     image.alt = photo.alt;
+    image.hidden = false;
     caption.textContent = photo.caption;
     count.textContent = `${activeIndex + 1} / ${photos.length}`;
     previousButton.disabled = photos.length < 2;
