@@ -43,7 +43,7 @@
     const progress = currentBuildProgress(now);
     const displayedWidth = canvas.getBoundingClientRect().width;
     const visualScale = displayedWidth > 0 ? map.width / displayedWidth : 1;
-    map.draw(context, player, spots, progress, visualScale);
+    map.draw(context, player, spots, progress, visualScale, visited.size >= 4);
     const stillBuilding = Array.from(progress.values()).some((value) => value < 1);
     if (stillBuilding) {
       animationFrame = requestAnimationFrame(render);
@@ -80,10 +80,17 @@
     }
   }
 
-  function showSpotAtPlayer() {
+  function showPlaceAtPlayer() {
     const spot = spots.find((item) => item.x === player.x && item.y === player.y);
     if (spot && !ui.isDialogOpen()) {
       ui.openSpot(spot, visited.has(spot.id), markRead);
+    } else if (
+      visited.size >= 4
+      && player.x === map.secretDoor.x
+      && player.y === map.secretDoor.y
+      && !ui.isDialogOpen()
+    ) {
+      window.cityGameSecret.open();
     }
   }
 
@@ -102,7 +109,7 @@
     player.x = next.x;
     player.y = next.y;
     redraw();
-    showSpotAtPlayer();
+    showPlaceAtPlayer();
   }
 
   function stopKeyboardMovement() {

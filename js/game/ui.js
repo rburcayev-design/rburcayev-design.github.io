@@ -39,6 +39,7 @@
 
       plainContent.append(section);
     }
+    window.cityGameSecret.appendPlainSection(plainContent);
   }
 
   function openSpot(spot, visited, onRead) {
@@ -108,7 +109,7 @@
       message.textContent = complete ? "" : "Find a spot on the map.";
     },
     isDialogOpen() {
-      return dialog.open;
+      return dialog.open || window.cityGameSecret.isOpen();
     },
   };
 })();

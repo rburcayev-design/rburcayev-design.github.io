@@ -13,7 +13,9 @@
     <link rel="stylesheet" href="css/game.css">
     <script src="js/nav.js" defer></script>
     <script src="js/content.js" defer></script>
+    <script src="js/secret.js" defer></script>
     <script src="js/game/map.js" defer></script>
+    <script src="js/game/secret.js" defer></script>
     <script src="js/game/ui.js" defer></script>
     <script src="js/game/engine.js" defer></script>
   </head>
@@ -60,6 +62,23 @@
         <h2 id="spot-card-title"></h2>
         <div id="spot-card-content" class="spot-card-content"></div>
         <button id="spot-card-action" class="button" type="button">Read and build</button>
+      </dialog>
+      <dialog id="secret-room" class="spot-dialog secret-dialog" aria-labelledby="secret-room-title">
+        <button id="secret-room-close" class="dialog-close" type="button" aria-label="Close gallery">×</button>
+        <h2 id="secret-room-title">Behind the scenes</h2>
+        <p class="secret-intro">Behind the scenes. I go to the gym three times a week, because it keeps me disciplined.</p>
+        <div id="secret-gallery" class="secret-gallery">
+          <figure class="secret-photo">
+            <img id="secret-photo-image" alt="">
+            <figcaption id="secret-photo-caption"></figcaption>
+          </figure>
+          <p id="secret-empty" class="secret-empty" hidden>No photos are available yet.</p>
+        </div>
+        <div class="secret-gallery-controls" role="group" aria-label="Photo gallery controls">
+          <button id="secret-previous" class="button button-secondary" type="button" aria-label="Previous photo">← Previous</button>
+          <p id="secret-photo-count" class="secret-photo-count" aria-live="polite"></p>
+          <button id="secret-next" class="button button-secondary" type="button" aria-label="Next photo">Next →</button>
+        </div>
       </dialog>
     </main>
     <div id="site-footer"></div>

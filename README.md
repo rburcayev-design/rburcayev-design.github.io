@@ -11,8 +11,10 @@ A minimal, responsive personal portfolio built with plain HTML, CSS, and JavaScr
 - `js/` — shared navigation/footer, page content, and game modules
 - `js/game/` — city map drawing, controls, and game UI
 - `assets/img/` — profile photo and project images
+- `assets/img/secret/` — photos for the hidden city room
 
 Edit the portfolio text in `js/content.js` and project entries in `js/projects.js`.
+Edit hidden-room photos, alt text, and captions in `js/secret.js`.
 
 ## Run locally
 

@@ -411,7 +411,28 @@
     context.fillRect(centerX + 2, centerY - 2, 3, 3);
   }
 
-  function draw(context, player, spots, builtProgress, scale = 1) {
+  function drawSecretDoor(context, scale) {
+    const centerX = 8 * tileSize + tileSize / 2;
+    const centerY = 11 * tileSize + tileSize / 2;
+    context.save();
+    context.fillStyle = "#fffefa";
+    context.fillRect(centerX - 40 * scale, centerY - 33 * scale, 80 * scale, 62 * scale);
+    context.strokeStyle = "#26342e";
+    context.lineWidth = 2 * scale;
+    context.strokeRect(centerX - 39 * scale, centerY - 32 * scale, 78 * scale, 60 * scale);
+    context.fillStyle = "#694a39";
+    context.fillRect(centerX - 11 * scale, centerY - 23 * scale, 22 * scale, 33 * scale);
+    context.fillStyle = "#dfbd77";
+    context.fillRect(centerX + 5 * scale, centerY - 7 * scale, 3 * scale, 3 * scale);
+    context.fillStyle = "#202522";
+    context.font = `700 ${14 * scale}px Segoe UI, Arial, sans-serif`;
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.fillText("Secret room", centerX, centerY + 19 * scale);
+    context.restore();
+  }
+
+  function draw(context, player, spots, builtProgress, scale = 1, secretUnlocked = false) {
     context.clearRect(0, 0, columns * tileSize, rows * tileSize);
     context.fillStyle = "#d6d3c7";
     context.fillRect(0, 0, columns * tileSize, rows * tileSize);
@@ -462,6 +483,10 @@
       drawLabel(context, spot, centerX, centerY, scale, spot.y >= rows - 3);
     });
 
+    if (secretUnlocked) {
+      drawSecretDoor(context, scale);
+    }
+
     drawPlayer(context, player);
   }
 
@@ -470,6 +495,7 @@
     height: rows * tileSize,
     columns,
     rows,
+    secretDoor: { x: 8, y: 11 },
     draw,
   };
 })();
