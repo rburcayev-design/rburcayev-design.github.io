@@ -2,6 +2,7 @@ window.portfolioCitySpots = [
   {
     id: "ada",
     title: "ADA University",
+    icon: "graduation-cap",
     x: 2,
     y: 2,
     build: "block",
@@ -10,6 +11,7 @@ window.portfolioCitySpots = [
   {
     id: "azcon",
     title: "AzCon",
+    icon: "briefcase",
     x: 7,
     y: 2,
     build: "block",
@@ -22,6 +24,7 @@ window.portfolioCitySpots = [
   {
     id: "elitar",
     title: "Elitar Gymnasium",
+    icon: "school",
     x: 13,
     y: 2,
     build: "block",
@@ -30,6 +33,7 @@ window.portfolioCitySpots = [
   {
     id: "ai-lab",
     title: "AI Lab",
+    icon: "chip",
     x: 2,
     y: 7,
     build: "block",
@@ -38,6 +42,7 @@ window.portfolioCitySpots = [
   {
     id: "urbanism-park",
     title: "Urbanism Park",
+    icon: "tree",
     x: 6,
     y: 7,
     build: "park",
@@ -46,7 +51,8 @@ window.portfolioCitySpots = [
   {
     id: "airport",
     title: "Airport",
-    x: 11,
+    icon: "plane",
+    x: 10,
     y: 7,
     build: "metro",
     text: [
@@ -58,8 +64,9 @@ window.portfolioCitySpots = [
   {
     id: "workshop",
     title: "Workshop",
+    icon: "wrench",
     x: 14,
-    y: 5,
+    y: 9,
     build: "block",
     text: [],
     link: { label: "See projects", href: "projects.html" },

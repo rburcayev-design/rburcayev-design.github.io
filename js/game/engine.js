@@ -41,7 +41,9 @@
   function render(now = performance.now()) {
     animationFrame = undefined;
     const progress = currentBuildProgress(now);
-    map.draw(context, player, spots, progress);
+    const displayedWidth = canvas.getBoundingClientRect().width;
+    const visualScale = displayedWidth > 0 ? map.width / displayedWidth : 1;
+    map.draw(context, player, spots, progress, visualScale);
     const stillBuilding = Array.from(progress.values()).some((value) => value < 1);
     if (stillBuilding) {
       animationFrame = requestAnimationFrame(render);
@@ -133,6 +135,8 @@
   document.querySelectorAll(".direction-button").forEach((button) => {
     button.addEventListener("click", () => move(button.dataset.direction));
   });
+
+  window.addEventListener("resize", redraw);
 
   render();
 })();

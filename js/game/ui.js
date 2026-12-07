@@ -78,6 +78,7 @@
   document.querySelector("#play-game").addEventListener("click", () => {
     plainSection.hidden = true;
     gameSection.hidden = false;
+    window.dispatchEvent(new Event("resize"));
     canvas.focus();
   });
 
