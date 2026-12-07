@@ -4,14 +4,17 @@ A minimal, responsive personal portfolio built with plain HTML, CSS, and JavaScr
 
 ## Pages and structure
 
-- `index.html` — home page and profile illustration
-- `about.html` — Ramal's City canvas game and plain-reading version; the bottom-right gallery door unlocks after four spots are built
+- `index.html` — home page with profile photo and summary
+- `about.html` — Ramal's City canvas game with seven buildable spots, a gallery door that unlocks after four are built, and a plain-reading version
 - `projects.html` — responsive project gallery
-- `css/` — base styles, layout, shared components, and game styles
-- `js/` — shared navigation/footer, page content, and game modules
-- `js/game/` — city map drawing, controls, and game UI
-- `assets/img/` — profile photo and project images
-- `assets/img/secret/` — photos for the hidden city room
+- `css/` — base, layout, shared-component, and game styles
+- `js/nav.js` — shared navigation and footer
+- `js/content.js` — home-page content and city-spot data
+- `js/projects.js` — project-card data and rendering
+- `js/secret.js` — hidden-room photo paths, alt text, and captions
+- `js/game/` — canvas map, movement engine, game UI, and secret-room gallery
+- `assets/img/` — profile and project photos
+- `assets/img/secret/` — hidden-room photos
 
 Edit the portfolio text in `js/content.js` and project entries in `js/projects.js`.
 Edit hidden-room photos, alt text, and captions in `js/secret.js`.

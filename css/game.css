@@ -53,6 +53,13 @@
   outline-offset: -4px;
 }
 
+.city-hint {
+  margin: 0.65rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 .city-controls {
   width: max-content;
   display: grid;
