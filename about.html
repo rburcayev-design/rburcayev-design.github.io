@@ -4,31 +4,62 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f4f0">
-    <meta name="description" content="Get to know the student behind this SITE 1101 portfolio.">
-    <title>About | [Your Name]</title>
+    <meta name="description" content="Ramal's City, an interactive city plan.">
+    <title>Ramal's City | Ramal Burcayev</title>
     <link rel="icon" href="assets/img/profile.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/game.css">
     <script src="js/nav.js" defer></script>
+    <script src="js/content.js" defer></script>
+    <script src="js/game/map.js" defer></script>
+    <script src="js/game/ui.js" defer></script>
+    <script src="js/game/engine.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div id="site-header"></div>
     <main id="main-content" class="container page-content">
-      <header class="page-heading">
-        <p class="eyebrow">A BIT ABOUT ME</p>
-        <h1>Getting to know <span class="accent-text">[Your Name]</span>.</h1>
-        <p class="lead">I’m a SITE 1101 student exploring how creativity and technology can shape the world around us.</p>
-      </header>
-      <section class="text-panel" aria-labelledby="story-title">
-        <h2 id="story-title">My story</h2>
-        <p>This page is ready for your story. Add a few details about what you’re studying, what you enjoy, and what you hope to learn next.</p>
+      <section id="city-game" class="city-game" aria-labelledby="city-title">
+        <header class="city-heading">
+          <p class="eyebrow">ABOUT</p>
+          <h1 id="city-title">Ramal's City</h1>
+          <p id="game-instructions" class="lead">Use arrow keys or WASD to explore. Enter a spot to read its card and build that area.</p>
+        </header>
+        <div class="city-layout">
+          <div class="city-map-column">
+            <div class="city-canvas-frame">
+              <canvas id="city-map" width="960" height="600" tabindex="0" aria-label="Top-down city plan. Use arrow keys or WASD to move.">
+                Use the on-screen direction buttons to explore the city.
+              </canvas>
+            </div>
+            <div class="city-controls" role="group" aria-label="City movement controls">
+              <button type="button" class="direction-button direction-up" data-direction="up" aria-label="Move up">↑</button>
+              <button type="button" class="direction-button direction-left" data-direction="left" aria-label="Move left">←</button>
+              <button type="button" class="direction-button direction-down" data-direction="down" aria-label="Move down">↓</button>
+              <button type="button" class="direction-button direction-right" data-direction="right" aria-label="Move right">→</button>
+            </div>
+          </div>
+          <aside class="city-status" aria-label="City progress">
+            <p id="city-stars" class="city-stars" role="status" aria-live="polite">★ 0 / 7 spots visited</p>
+            <p id="city-complete" class="city-complete" role="status" aria-live="polite" hidden>City complete</p>
+            <p id="city-message" class="city-message">Find a spot on the map.</p>
+          </aside>
+        </div>
+        <button id="skip-game" class="button skip-game" type="button">Skip the game, read normally</button>
       </section>
-      <section class="text-panel" aria-labelledby="interests-title">
-        <h2 id="interests-title">What inspires me</h2>
-        <p>From city streets to digital spaces, I’m interested in the ideas, people, and places that make everyday life more thoughtful.</p>
+      <section id="plain-about" class="plain-about" aria-labelledby="plain-about-title" hidden>
+        <h1 id="plain-about-title" tabindex="-1">About Ramal</h1>
+        <div id="plain-about-content" class="plain-about-content"></div>
+        <button id="play-game" class="button button-secondary" type="button">Play Ramal's City</button>
       </section>
+      <dialog id="spot-card" class="spot-dialog" aria-labelledby="spot-card-title">
+        <button id="spot-card-close" class="dialog-close" type="button" aria-label="Close card">×</button>
+        <h2 id="spot-card-title"></h2>
+        <div id="spot-card-content" class="spot-card-content"></div>
+        <button id="spot-card-action" class="button" type="button">Read and build</button>
+      </dialog>
     </main>
     <div id="site-footer"></div>
   </body>

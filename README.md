@@ -5,13 +5,14 @@ A minimal, responsive personal portfolio built with plain HTML, CSS, and JavaScr
 ## Pages and structure
 
 - `index.html` — home page and profile illustration
-- `about.html` — about page starter content
-- `projects.html` — projects page starter card
-- `css/` — base styles, layout, shared components, and optional game styles
-- `js/` — shared navigation/footer and optional page modules
-- `assets/img/` — profile illustration and other images
+- `about.html` — Ramal's City canvas game and plain-reading version
+- `projects.html` — responsive project gallery
+- `css/` — base styles, layout, shared components, and game styles
+- `js/` — shared navigation/footer, page content, and game modules
+- `js/game/` — city map drawing, controls, and game UI
+- `assets/img/` — profile photo and project images
 
-Replace `[Your Name]` and the starter copy with your own details. Replace `assets/img/profile.svg` with a profile photo if you prefer; update the image path and alternative text in `index.html`.
+Edit the portfolio text in `js/content.js` and project entries in `js/projects.js`.
 
 ## Run locally
 

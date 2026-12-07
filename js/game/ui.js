@@ -1,0 +1,113 @@
+(() => {
+  const gameSection = document.querySelector("#city-game");
+  const plainSection = document.querySelector("#plain-about");
+  const plainContent = document.querySelector("#plain-about-content");
+  const plainHeading = document.querySelector("#plain-about-title");
+  const dialog = document.querySelector("#spot-card");
+  const dialogTitle = document.querySelector("#spot-card-title");
+  const dialogContent = document.querySelector("#spot-card-content");
+  const dialogAction = document.querySelector("#spot-card-action");
+  const dialogClose = document.querySelector("#spot-card-close");
+  const stars = document.querySelector("#city-stars");
+  const completeMessage = document.querySelector("#city-complete");
+  const message = document.querySelector("#city-message");
+  const canvas = document.querySelector("#city-map");
+  let activeSpot;
+  let activeWasVisited = false;
+  let readHandler;
+
+  function createPlainContent(spots) {
+    for (const spot of spots) {
+      const section = document.createElement("section");
+      const heading = document.createElement("h2");
+      heading.textContent = spot.title;
+      section.append(heading);
+
+      for (const text of spot.text) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        section.append(paragraph);
+      }
+
+      if (spot.link) {
+        const link = document.createElement("a");
+        link.className = "button plain-project-link";
+        link.href = spot.link.href;
+        link.textContent = spot.link.label;
+        section.append(link);
+      }
+
+      plainContent.append(section);
+    }
+  }
+
+  function openSpot(spot, visited, onRead) {
+    activeSpot = spot;
+    activeWasVisited = visited;
+    readHandler = onRead;
+    dialogTitle.textContent = spot.title;
+    dialogContent.replaceChildren();
+
+    for (const text of spot.text) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      dialogContent.append(paragraph);
+    }
+
+    if (spot.link) {
+      const link = document.createElement("a");
+      link.className = "button";
+      link.href = spot.link.href;
+      link.textContent = spot.link.label;
+      dialogContent.append(link);
+    }
+
+    dialogAction.textContent = visited ? "Close" : "Read and build";
+    if (!dialog.open) {
+      dialog.showModal();
+      dialogAction.focus();
+    }
+  }
+
+  document.querySelector("#skip-game").addEventListener("click", () => {
+    gameSection.hidden = true;
+    plainSection.hidden = false;
+    plainHeading.focus();
+  });
+
+  document.querySelector("#play-game").addEventListener("click", () => {
+    plainSection.hidden = true;
+    gameSection.hidden = false;
+    canvas.focus();
+  });
+
+  dialogAction.addEventListener("click", () => {
+    if (!activeWasVisited && activeSpot && readHandler) {
+      readHandler(activeSpot);
+    }
+    dialog.close();
+  });
+
+  dialogClose.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
+  dialog.addEventListener("close", () => canvas.focus());
+
+  window.cityGameUI = {
+    createPlainContent,
+    openSpot,
+    updateProgress(count, total) {
+      stars.textContent = `★ ${count} / ${total} spots visited`;
+      const complete = count === total;
+      completeMessage.hidden = !complete;
+      message.textContent = complete ? "" : "Find a spot on the map.";
+    },
+    isDialogOpen() {
+      return dialog.open;
+    },
+  };
+})();

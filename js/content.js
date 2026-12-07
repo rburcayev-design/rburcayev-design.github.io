@@ -1,3 +1,71 @@
+window.portfolioCitySpots = [
+  {
+    id: "ada",
+    title: "ADA University",
+    x: 2,
+    y: 2,
+    build: "block",
+    text: ["I study IT at ADA University. I am a first-year student in 2026-27."],
+  },
+  {
+    id: "azcon",
+    title: "AzCon",
+    x: 7,
+    y: 2,
+    build: "block",
+    text: [
+      "I completed two internships at AzCon in 2025.",
+      "I worked in the IT department in May-June.",
+      "I worked in the Digital Solutions department in July-August.",
+    ],
+  },
+  {
+    id: "elitar",
+    title: "Elitar Gymnasium",
+    x: 13,
+    y: 2,
+    build: "block",
+    text: ["I finished Elitar Gymnasium with a 4.86 average."],
+  },
+  {
+    id: "ai-lab",
+    title: "AI Lab",
+    x: 2,
+    y: 7,
+    build: "block",
+    text: ["I read about AI in my free time. My goal is deep learning."],
+  },
+  {
+    id: "urbanism-park",
+    title: "Urbanism Park",
+    x: 6,
+    y: 7,
+    build: "park",
+    text: ["Urbanism is my hobby. I like reading about how cities work."],
+  },
+  {
+    id: "airport",
+    title: "Airport",
+    x: 11,
+    y: 7,
+    build: "metro",
+    text: [
+      "My languages are Azerbaijani, English, and Russian. I am learning German.",
+      "I scored 1510 on the SAT and 7.5 on the IELTS.",
+      "My goal is a master's in computer science at TUM.",
+    ],
+  },
+  {
+    id: "workshop",
+    title: "Workshop",
+    x: 14,
+    y: 5,
+    build: "block",
+    text: [],
+    link: { label: "See projects", href: "projects.html" },
+  },
+];
+
 const homeContent = document.querySelector("#home-content");
 
 if (homeContent) {
