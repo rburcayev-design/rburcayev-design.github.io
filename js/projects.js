@@ -15,6 +15,7 @@ const projects = [
     title: "Line-following robot",
     image: "assets/img/projects/project3.jpg",
     alt: "A robot following a black line around a course.",
+    objectPosition: "right bottom",
     text: "We built a robot that follows a black line. Our video shows how we developed the code and the final result with the robot. We wrote the code together, using AI to help us.",
   },
 ];
@@ -60,6 +61,7 @@ if (projectList) {
     image.className = "project-image";
     image.src = project.image;
     image.alt = project.alt;
+    image.style.objectPosition = project.objectPosition || "center center";
 
     const placeholder = document.createElement("span");
     placeholder.className = "project-image-placeholder";
