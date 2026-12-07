@@ -6,7 +6,7 @@ window.portfolioCitySpots = [
     x: 2,
     y: 2,
     build: "block",
-    text: ["I study IT at ADA University. I am a first-year student in 2026-27."],
+    text: ["I study IT, first year. So far I've learned that a NOT gate has exactly one job and does it perfectly. I'm working on the same level of focus."],
   },
   {
     id: "azcon",
@@ -16,9 +16,8 @@ window.portfolioCitySpots = [
     y: 2,
     build: "block",
     text: [
-      "I completed two internships at AzCon in 2025.",
-      "I worked in the IT department in May-June.",
-      "I worked in the Digital Solutions department in July-August.",
+      "Two internships in 2025: IT department in May-June, Digital Solutions department in July-August.",
+      "One summer, two departments.",
     ],
   },
   {
@@ -28,7 +27,10 @@ window.portfolioCitySpots = [
     x: 13,
     y: 2,
     build: "block",
-    text: ["I finished Elitar Gymnasium with a 4.86 average."],
+    text: [
+      "I finished with a 4.86 average.",
+      "I treat the missing 0.14 as unfinished business.",
+    ],
   },
   {
     id: "ai-lab",
@@ -37,7 +39,10 @@ window.portfolioCitySpots = [
     x: 2,
     y: 7,
     build: "block",
-    text: ["I read about AI in my free time. My goal is deep learning."],
+    text: [
+      "I read about AI for fun.",
+      "My goal is deep learning, because shallow learning was never the plan.",
+    ],
   },
   {
     id: "urbanism-park",
@@ -46,7 +51,10 @@ window.portfolioCitySpots = [
     x: 6,
     y: 7,
     build: "park",
-    text: ["Urbanism is my hobby. I like reading about how cities work."],
+    text: [
+      "Urbanism is my hobby.",
+      "I look at a city and ask why the road goes there. Yes, I'm fun at parties.",
+    ],
   },
   {
     id: "airport",
@@ -56,9 +64,9 @@ window.portfolioCitySpots = [
     y: 7,
     build: "metro",
     text: [
-      "My languages are Azerbaijani, English, and Russian. I am learning German.",
-      "I scored 1510 on the SAT and 7.5 on the IELTS.",
-      "My goal is a master's in computer science at TUM.",
+      "Azerbaijani, English, Russian, and German (loading...).",
+      "SAT 1510, IELTS 7.5.",
+      "Next destination: a master's in computer science at TUM.",
     ],
   },
   {
