@@ -5,7 +5,7 @@ A minimal, responsive personal portfolio built with plain HTML, CSS, and JavaScr
 ## Pages and structure
 
 - `index.html` — home page and profile illustration
-- `about.html` — Ramal's City canvas game and plain-reading version
+- `about.html` — Ramal's City canvas game and plain-reading version; the bottom-right gallery door unlocks after four spots are built
 - `projects.html` — responsive project gallery
 - `css/` — base styles, layout, shared components, and game styles
 - `js/` — shared navigation/footer, page content, and game modules

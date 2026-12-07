@@ -107,6 +107,15 @@
       const complete = count === total;
       completeMessage.hidden = !complete;
       message.textContent = complete ? "" : "Find a spot on the map.";
+      canvas.setAttribute(
+        "aria-label",
+        count >= 4
+          ? "Top-down city plan. The Behind the scenes door is unlocked in the bottom-right area. Use arrow keys or WASD to move."
+          : "Top-down city plan. A locked door is in the bottom-right area. Build 4 spots to unlock it. Use arrow keys or WASD to move.",
+      );
+    },
+    showSecretLocked(count) {
+      message.textContent = `Build 4 spots to unlock (${count} / 4)`;
     },
     isDialogOpen() {
       return dialog.open || window.cityGameSecret.isOpen();

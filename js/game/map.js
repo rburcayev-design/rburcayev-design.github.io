@@ -2,6 +2,7 @@
   const tileSize = 60;
   const columns = 16;
   const rows = 13;
+  const secretDoor = { x: 13, y: 11 };
 
   function drawRoads(context) {
     context.fillStyle = "#b9b7ac";
@@ -411,24 +412,56 @@
     context.fillRect(centerX + 2, centerY - 2, 3, 3);
   }
 
-  function drawSecretDoor(context, scale) {
-    const centerX = 8 * tileSize + tileSize / 2;
-    const centerY = 11 * tileSize + tileSize / 2;
+  function drawSecretDoor(context, scale, unlocked) {
+    const centerX = secretDoor.x * tileSize + tileSize / 2;
+    const centerY = secretDoor.y * tileSize + tileSize / 2;
+    const panelWidth = 92 * scale;
+    const panelHeight = 78 * scale;
+    const panelX = centerX - panelWidth / 2;
+    const panelY = centerY - panelHeight / 2;
+    const doorColor = unlocked ? "#a66c4e" : "#8a8980";
+    const outlineColor = unlocked ? "#4c382d" : "#686a64";
     context.save();
-    context.fillStyle = "#fffefa";
-    context.fillRect(centerX - 40 * scale, centerY - 33 * scale, 80 * scale, 62 * scale);
-    context.strokeStyle = "#26342e";
+    context.fillStyle = unlocked ? "#fffefa" : "#e5e3db";
+    context.fillRect(panelX, panelY, panelWidth, panelHeight);
+    context.strokeStyle = unlocked ? "#26342e" : "#777970";
     context.lineWidth = 2 * scale;
-    context.strokeRect(centerX - 39 * scale, centerY - 32 * scale, 78 * scale, 60 * scale);
-    context.fillStyle = "#694a39";
-    context.fillRect(centerX - 11 * scale, centerY - 23 * scale, 22 * scale, 33 * scale);
-    context.fillStyle = "#dfbd77";
-    context.fillRect(centerX + 5 * scale, centerY - 7 * scale, 3 * scale, 3 * scale);
-    context.fillStyle = "#202522";
+    context.strokeRect(panelX + scale, panelY + scale, panelWidth - 2 * scale, panelHeight - 2 * scale);
+    context.globalAlpha = unlocked ? 1 : 0.58;
+    context.shadowColor = unlocked ? "#e59424" : "transparent";
+    context.shadowBlur = unlocked ? 12 * scale : 0;
+    context.fillStyle = outlineColor;
+    context.fillRect(centerX - 15 * scale, centerY - 27 * scale, 30 * scale, 37 * scale);
+    context.fillStyle = doorColor;
+    context.fillRect(centerX - 11 * scale, centerY - 23 * scale, 22 * scale, 32 * scale);
+    context.shadowBlur = 0;
+    context.fillStyle = unlocked ? "#e6d3ad" : "#c5c2b8";
+    context.fillRect(centerX - 8 * scale, centerY - 18 * scale, 4 * scale, 5 * scale);
+    context.fillRect(centerX + 4 * scale, centerY - 18 * scale, 4 * scale, 5 * scale);
+    if (unlocked) {
+      context.fillStyle = "#f2d28d";
+      context.fillRect(centerX + 5 * scale, centerY - 6 * scale, 3 * scale, 3 * scale);
+    } else {
+      context.strokeStyle = "#3e4540";
+      context.lineWidth = 3 * scale;
+      context.beginPath();
+      context.arc(centerX, centerY - 8 * scale, 6 * scale, Math.PI, 0);
+      context.stroke();
+      context.fillStyle = "#3e4540";
+      context.fillRect(centerX - 8 * scale, centerY - 8 * scale, 16 * scale, 12 * scale);
+      context.fillStyle = "#eee2bc";
+      context.fillRect(centerX - scale, centerY - 4 * scale, 2 * scale, 5 * scale);
+    }
+    context.globalAlpha = 1;
+    const labelLines = unlocked ? ["Behind the", "scenes"] : ["Locked"];
+    const labelY = centerY + 13 * scale;
+    context.fillStyle = unlocked ? "#202522" : "#4f544e";
     context.font = `700 ${14 * scale}px Segoe UI, Arial, sans-serif`;
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.fillText("Secret room", centerX, centerY + 19 * scale);
+    labelLines.forEach((line, index) => {
+      context.fillText(line, centerX, labelY + index * 15 * scale);
+    });
     context.restore();
   }
 
@@ -483,9 +516,7 @@
       drawLabel(context, spot, centerX, centerY, scale, spot.y >= rows - 3);
     });
 
-    if (secretUnlocked) {
-      drawSecretDoor(context, scale);
-    }
+    drawSecretDoor(context, scale, secretUnlocked);
 
     drawPlayer(context, player);
   }
@@ -495,7 +526,7 @@
     height: rows * tileSize,
     columns,
     rows,
-    secretDoor: { x: 8, y: 11 },
+    secretDoor,
     draw,
   };
 })();

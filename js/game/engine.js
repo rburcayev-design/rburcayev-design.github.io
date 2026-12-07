@@ -85,12 +85,15 @@
     if (spot && !ui.isDialogOpen()) {
       ui.openSpot(spot, visited.has(spot.id), markRead);
     } else if (
-      visited.size >= 4
-      && player.x === map.secretDoor.x
+      player.x === map.secretDoor.x
       && player.y === map.secretDoor.y
       && !ui.isDialogOpen()
     ) {
-      window.cityGameSecret.open();
+      if (visited.size >= 4) {
+        window.cityGameSecret.open();
+      } else {
+        ui.showSecretLocked(visited.size);
+      }
     }
   }
 

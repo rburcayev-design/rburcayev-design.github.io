@@ -33,7 +33,7 @@
         <div class="city-layout">
           <div class="city-map-column">
             <div class="city-canvas-frame">
-              <canvas id="city-map" width="960" height="600" tabindex="0" aria-label="Top-down city plan. Use arrow keys or WASD to move.">
+              <canvas id="city-map" width="960" height="600" tabindex="0" aria-label="Top-down city plan. A locked door is in the bottom-right area. Build 4 spots to unlock it. Use arrow keys or WASD to move.">
                 Use the on-screen direction buttons to explore the city.
               </canvas>
             </div>
@@ -47,7 +47,7 @@
           <aside class="city-status" aria-label="City progress">
             <p id="city-stars" class="city-stars" role="status" aria-live="polite">★ 0 / 7 spots visited</p>
             <p id="city-complete" class="city-complete" role="status" aria-live="polite" hidden>City complete</p>
-            <p id="city-message" class="city-message">Find a spot on the map.</p>
+            <p id="city-message" class="city-message" role="status" aria-live="polite">Find a spot on the map.</p>
           </aside>
         </div>
         <button id="skip-game" class="button skip-game" type="button">Skip the game, read normally</button>
